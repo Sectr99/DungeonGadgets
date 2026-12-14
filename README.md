@@ -26,10 +26,10 @@ The page follows the system colour scheme. Below 920px the three panels stack so
 
 | | |
 |---|---|
-| Files deployed | 1 (`dist/index.html`) |
-| Page size | 16.4 KB, 4.9 KB gzipped |
+| Files deployed | 5 (`index.html`, `og.jpg`, `robots.txt`, `sitemap.xml`, `_headers` in `dist/`) |
+| Page size | 18.4 KB, 5.4 KB gzipped |
 | JavaScript | None of its own |
-| Images | None; the d20 logo and tool icons are inline SVG |
+| Images | None on the page; the d20 logo and tool icons are inline SVG. `og.jpg` is the link-preview image |
 | Fonts | Oswald and Crimson Pro (Google Fonts, served by Cloudflare) |
 | Build step | None |
 | Colour schemes | Light and dark |
@@ -48,6 +48,10 @@ A Content-Security-Policy meta tag in `dist/index.html` limits the page to:
 - one script: Cloudflare Web Analytics, which reports to `cloudflareinsights.com`
 
 Inline scripts, frames and plugins are blocked. Anything new the page loads must be added to the policy.
+
+## Search and link previews
+
+`dist/index.html` carries a canonical URL, Open Graph and Twitter Card tags (with `dist/og.jpg`, a 1200×630 crop of `docs/desktop-light.png`) and `WebSite` structured data listing the three tools. `dist/robots.txt` allows everything and points to `dist/sitemap.xml`.
 
 ## Deployment
 
